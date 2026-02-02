@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume ATS Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Resume ATS Analyzer</a>
+        <span class="navbar-text muted">Quick, local, and privacy-friendly</span>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Resume</h5>
+              <div class="dropzone" id="resume_drop">Drop .txt, .pdf or image file here or click to choose</div>
+              <input type="file" id="resume_file_input" accept=".txt,.pdf,image/*" class="form-control mt-2" />
+              <textarea id="resume_text" rows="8" placeholder="Or paste resume text here" class="form-control mt-2"></textarea>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Job Description</h5>
+              <div class="dropzone" id="jd_drop">Drop .txt, .pdf or image file here or click to choose</div>
+              <input type="file" id="jd_file_input" accept=".txt,.pdf,image/*" class="form-control mt-2" />
+              <textarea id="jd_text" rows="6" placeholder="Or paste job description here" class="form-control mt-2"></textarea>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Scoring Options</h5>
+              <label for="keyword_weight" class="form-label">Keyword weight: <span id="kw_label">60%</span></label>
+              <input type="range" class="form-range" min="0" max="100" value="60" id="keyword_weight">
+              <small class="text-muted">Semantic weight is the remainder (100 - keyword).</small>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button id="analyze_btn" class="btn btn-primary btn-lg">Analyze</button>
+          </div>
+
+          <div class="mt-3">
+            <div class="progress" style="height:14px; display:none;" id="progress">
+              <div id="progress_bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div id="result_area">
+            <div class="card" id="result_card" style="display:none;">
+              <div class="card-body">
+                <h4 class="card-title" id="result_title">Result</h4>
+                <p>Score: <span id="score_badge" class="badge bg-primary">0%</span></p>
+
+                <div id="match_details">
+                  <ul>
+                    <li>Keyword overlap: <strong id="kw_score">0%</strong></li>
+                    <li>Semantic similarity: <strong id="sem_score">0%</strong></li>
+                  </ul>
+                  <p>Common keywords: <span id="common_keywords"></span></p>
+                </div>
+
+                <div id="resume_details" style="display:none;">
+                  <h6>Resume details</h6>
+                  <ul>
+                    <li>Word count: <strong id="word_count">0</strong></li>
+                    <li>Sections present: <span id="sections_present"></span></li>
+                  </ul>
+                </div>
+
+                <div class="mt-2">
+                  <h6>Recommendations</h6>
+                  <ul id="recommendations" class="mb-0"></ul>
+                </div>
+                <div class="mt-2">
+                  <button id="download_btn" class="btn btn-outline-secondary">Download JSON</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="empty_state" class="text-muted mt-3">No analysis yet — upload files or paste text and click Analyze.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-4 text-muted">
+        <small>Tip: Files are processed in memory and not stored. Max file size: 2MB.</small>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+.env.*
+
+# Virtual environment
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Distribution
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python bytecode
+*.pyc
+
+# Archive
+resume_ats_submission.zip
+
+# Optional local files
+*.sqlite3
