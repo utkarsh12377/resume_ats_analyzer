@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }} — Resume ATS Analyzer{% endblock %}
+
+{% block body %}
+<main class="shell error-page">
+  <div class="error-page__code">{{ code }}</div>
+  <h1>{{ message }}</h1>
+  <p class="muted" style="max-width:44ch">
+    {% if code == 413 %}
+      Try exporting your resume as a text-based PDF, or paste the text directly.
+    {% else %}
+      Head back to the analyzer and pick up where you left off.
+    {% endif %}
+  </p>
+  <a class="btn btn--primary" href="/">Back to the analyzer</a>
+</main>
+{% endblock %}
