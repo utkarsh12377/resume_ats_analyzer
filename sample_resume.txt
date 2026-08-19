@@ -1,1 +1,0 @@
-John Doe\n\nSoftware Engineer with 5 years experience in Python, REST APIs, microservices, and cloud platforms (AWS). Strong background in unit testing, CI/CD, and containerization (Docker, Kubernetes). Experience with SQL and NoSQL databases, Elasticsearch, and building scalable systems.\n\nSkills: Python, Flask, Docker, Kubernetes, AWS, SQL, Elasticsearch, Git, TDD, REST

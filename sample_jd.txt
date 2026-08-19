@@ -1,1 +1,0 @@
-We are seeking a Software Engineer with experience in Python and building RESTful APIs. The candidate should be familiar with cloud platforms (AWS), containerization (Docker, Kubernetes), and have experience with SQL and Elasticsearch. Knowledge of testing and CI/CD pipelines is a plus.\n\nRequired skills: Python, REST, AWS, Docker, Kubernetes, SQL, Elasticsearch

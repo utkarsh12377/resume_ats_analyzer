@@ -1,0 +1,45 @@
+PRIYA SHARMA
+Bengaluru, India | priya.sharma@example.com | +91 98765 43210
+linkedin.com/in/priyasharma | github.com/priyasharma
+
+SUMMARY
+Backend-leaning software engineer with 5 years building and operating Python services
+at scale. Owns systems end to end: API design, data modelling, deployment and the
+on-call pager. Comfortable working directly with product and design.
+
+SKILLS
+Languages: Python, SQL, JavaScript, Bash
+Frameworks: Flask, FastAPI, Django, React
+Data: PostgreSQL, Redis, Elasticsearch, Pandas
+Cloud & DevOps: AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, Terraform, GitHub Actions
+Practices: REST API design, microservices, unit testing, code review, Agile
+
+EXPERIENCE
+
+Senior Software Engineer - Northwind Logistics, Bengaluru
+2022 - Present
+- Designed and shipped a shipment-tracking REST API in FastAPI serving 12M requests/day at a p95 of 90ms.
+- Migrated a 400k-line Django monolith into six microservices, cutting deploy time from 45 minutes to 6.
+- Built the CI/CD pipeline in GitHub Actions that now gates every merge; release failures dropped 70%.
+- Tuned PostgreSQL indexes and query plans, reducing database spend by $18k per year.
+- Mentored 3 junior engineers and ran the team's weekly code review clinic.
+
+Software Engineer - Bluepeak Analytics, Pune
+2020 - 2022
+- Built an Elasticsearch-backed search service handling 500k documents with sub-200ms queries.
+- Automated nightly ETL jobs in Python and Airflow, removing 15 hours of manual work per week.
+- Containerised 9 legacy services with Docker and deployed them to Kubernetes with zero downtime.
+- Raised backend test coverage from 34% to 86% using pytest, cutting production incidents in half.
+
+PROJECTS
+Resume ATS Analyzer - Flask app that scores resumes against job descriptions using TF-IDF
+similarity and a curated skill taxonomy. 400+ GitHub stars.
+Streamflow - Open-source Python library for backpressure-aware queue processing; 12k downloads.
+
+EDUCATION
+B.Tech, Computer Science - Pune Institute of Technology, 2020
+CGPA 8.7/10
+
+CERTIFICATIONS
+AWS Certified Solutions Architect - Associate (2023)
+Certified Kubernetes Application Developer (2022)

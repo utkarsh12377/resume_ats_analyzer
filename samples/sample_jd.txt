@@ -1,0 +1,32 @@
+Senior Backend Engineer (Python)
+Meridian Cloud - Remote (India)
+
+About the role
+We are looking for a Senior Backend Engineer to own the services behind our data platform.
+You will design APIs used by thousands of businesses, and you will own them in production.
+
+What you will do
+- Design, build and operate RESTful APIs in Python (FastAPI or Flask).
+- Model and query large PostgreSQL datasets; keep p95 latency under control.
+- Split remaining monolith functionality into well-bounded microservices.
+- Own deployment: Docker images, Kubernetes manifests, and CI/CD via GitHub Actions.
+- Instrument services with monitoring and alerting, and take part in the on-call rotation.
+- Review code, write design docs, and mentor engineers earlier in their career.
+
+Required skills
+- 5+ years of professional software engineering experience.
+- Expert-level Python and strong SQL.
+- Production experience with AWS (EC2, S3, Lambda) and infrastructure as code (Terraform).
+- Hands-on Docker and Kubernetes.
+- A real testing practice - unit and integration tests, ideally pytest.
+- Experience designing REST APIs consumed by external customers.
+
+Nice to have
+- Elasticsearch or another search engine at scale.
+- Redis, caching strategies, and queue-based architectures.
+- Experience with Airflow or another data-pipeline orchestrator.
+- Exposure to machine learning workflows.
+- Frontend familiarity (React, TypeScript) for internal tooling.
+
+What we offer
+Competitive salary, equity, remote-first culture, and a learning budget.
