@@ -2,35 +2,34 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-.env
+.eggs/
+build/
+dist/
+
+# Environments
 .venv/
 venv/
+env/
+.env
 .env.*
 
-# Virtual environment
-.venv/
-env/
+# Tooling
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
-# IDE files
+# Editors
 .vscode/
 .idea/
-
-# Distribution
-dist/
-build/
+*.swp
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Logs
+# Local artefacts
 *.log
-
-# Python bytecode
-*.pyc
-
-# Archive
-resume_ats_submission.zip
-
-# Optional local files
 *.sqlite3
