@@ -1,82 +1,150 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Analysis Result</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/static/style.css">
-  </head>
-  <body>
-    <div class="container my-4">
-      <h1>Analysis Result</h1>
+{% extends 'base.html' %}
+{% block title %}Analysis report — Resume ATS Analyzer{% endblock %}
 
-      <div class="card mb-3">
-        <div class="card-body">
-          <h2>Score: <span class="badge bg-primary">{{ result.score }}%</span></h2>
-          <ul>
-            <li>Keyword overlap: <strong>{{ result.details.keyword_score }}%</strong></li>
-            <li>Semantic similarity: <strong>{{ result.details.semantic_score }}%</strong></li>
-          </ul>
-          <p class="muted">Weights: {{ result.details.weights }}</p>
+{% macro bar(label, value, weight, hint) %}
+<div>
+  <div class="bar__head">
+    <span class="bar__label">{{ label }}</span>
+    {% if weight %}<span class="bar__weight">{{ weight }}% of score</span>{% endif %}
+    <span class="bar__value">{{ '%.1f'|format(value) }}%</span>
+  </div>
+  <div class="bar__track">
+    <div class="bar__fill{% if value >= 75 %} bar__fill--success{% elif value < 30 %} bar__fill--danger{% elif value < 50 %} bar__fill--warn{% endif %}"
+         style="width: {{ [value, 1]|max }}%"></div>
+  </div>
+  {% if hint %}<p class="bar__hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
 
-          <p><strong>Common keywords:</strong>
-            {% if result.keywords.common %}
-              {{ result.keywords.common | join(', ') }}
-            {% else %}
-              —
-            {% endif %}
-          </p>
+{% block body %}
+<main class="shell">
+  <section class="page-head">
+    <a class="btn btn--sm btn--ghost" href="/" style="margin-bottom:14px">&larr; New analysis</a>
+    <h1>{% if result.mode == 'match' %}{{ result.job_title or 'Resume vs. job description' }}{% else %}Resume readiness audit{% endif %}</h1>
+    <p class="muted" style="margin-top:8px">Generated {{ result.meta.analyzed_at }} · nothing was stored.</p>
+  </section>
 
-          <div>
-            <h5>Recommendations</h5>
-            <ul>
-              {% for rec in result.recommendations %}
-                <li>{{ rec }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-
-          <div class="mt-2">
-            <button id="download_btn" class="btn btn-outline-secondary">Download JSON</button>
-            <a href="/" class="btn btn-link">« Back</a>
-          </div>
+  <div class="card">
+    <div class="score-hero">
+      <div class="gauge">
+        {% set circumference = 427.26 %}
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="gauge__track" cx="80" cy="80" r="68"></circle>
+          <circle class="gauge__fill" cx="80" cy="80" r="68"
+                  style="stroke-dasharray: {{ circumference }}; stroke-dashoffset: {{ circumference * (1 - result.score / 100) }};"></circle>
+        </svg>
+        <div class="gauge__center">
+          <div class="gauge__value">{{ result.score|round|int }}<sup>%</sup></div>
+          <div class="gauge__label">{% if result.mode == 'match' %}Match{% else %}ATS score{% endif %}</div>
         </div>
       </div>
-
-      <div class="row">
-        <div class="col-md-6">
-          <div class="card">
-            <div class="card-body">
-              <h3>Resume</h3>
-              <pre>{{ resume }}</pre>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="card">
-            <div class="card-body">
-              <h3>Job Description</h3>
-              <pre>{{ jd }}</pre>
-            </div>
-          </div>
-        </div>
+      <div class="score-hero__body">
+        <span class="grade grade--{{ result.grade.band }}">{{ result.grade.label }}</span>
+        <h2>{{ result.grade.label }}</h2>
+        <p>{{ result.grade.summary }}</p>
       </div>
-
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document.getElementById('download_btn').addEventListener('click', function(){
-        const data = {
-          result: {{ result | tojson }},
-          resume: `{{ resume | replace('\n', '\\n') | replace('`','\`') }}`,
-          jd: `{{ jd | replace('\n', '\\n') | replace('`','\`') }}`
-        };
-        const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'resume_analysis.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-      });
-    </script>
-  </body>
-</html>
+    <div class="metric-row">
+      {% if result.mode == 'match' %}
+      <div class="metric"><div class="metric__value">{{ result.details.raw.skills_matched }}/{{ result.details.raw.skills_required }}</div><div class="metric__label">Skills matched</div></div>
+      <div class="metric"><div class="metric__value">{{ result.details.ats_score|round|int }}%</div><div class="metric__label">ATS readiness</div></div>
+      <div class="metric"><div class="metric__value">{{ result.skills.missing|length }}</div><div class="metric__label">Gaps to close</div></div>
+      {% endif %}
+      <div class="metric"><div class="metric__value">{{ result.meta.resume_words }}</div><div class="metric__label">Resume words</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:18px">
+    <div class="card">
+      <div class="card__head"><h3>Where the score comes from</h3></div>
+      <div class="bars">
+        {% for item in result.breakdown %}
+          {{ bar(item.label, item.score, item.weight if result.mode == 'match' else none, item.hint) }}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>ATS readiness</h3><div class="spacer"></div><span class="bar__value">{{ result.ats.score }}%</span></div>
+      <div class="checklist">
+        {% for check in result.ats.checks %}
+        <div class="check check--{{ check.status }}">
+          <span class="check__icon">
+            {% if check.status == 'pass' %}&#10003;{% elif check.status == 'warn' %}!{% else %}&times;{% endif %}
+          </span>
+          <div class="check__body">
+            <div class="check__title">{{ check.label }}<span class="check__score">{{ check.points }}/{{ check.max }}</span></div>
+            <div class="check__detail">{{ check.detail }}</div>
+            {% if check.status != 'pass' and check.tip %}<div class="check__tip">{{ check.tip }}</div>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if result.mode == 'match' %}
+  <div class="card" style="margin-top:18px">
+    <div class="card__head"><h3>Skill gap analysis</h3></div>
+    <div class="subhead">Matched <b>{{ result.skills.matched|length }}</b></div>
+    <div class="chips">
+      {% for skill in result.skills.matched %}
+        <span class="chip chip--match">{{ skill.label }}</span>
+      {% else %}
+        <span class="faint">None of the posting's skills were found in your resume.</span>
+      {% endfor %}
+    </div>
+    <div class="subhead">Missing <b>{{ result.skills.missing|length }}</b></div>
+    <div class="chips">
+      {% for skill in result.skills.missing %}
+        <span class="chip chip--miss" title="{{ skill.hint }}">{{ skill.label }}</span>
+      {% else %}
+        <span class="chip chip--match">Nothing missing — full coverage</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card" style="margin-top:18px">
+    <div class="card__head"><h3>What to fix next</h3><div class="spacer"></div>
+      <span class="tag">{{ result.recommendations|length }} action{{ '' if result.recommendations|length == 1 else 's' }}</span></div>
+    <div class="recs">
+      {% for rec in result.recommendations %}
+      <div class="rec rec--{{ rec.severity }}">
+        <div class="rec__head"><h4>{{ rec.title }}</h4><span class="sev sev--{{ rec.severity }}">{{ rec.severity }}</span></div>
+        <p>{{ rec.detail }}</p>
+        {% if rec.get('items') %}
+        <ul class="rec__items">
+          {% for item in rec.get('items') %}<li><b>{{ item.name }}</b><span>{{ item.hint }}</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="card__head"><h3>What we parsed</h3></div>
+    <details class="doc">
+      <summary>Resume text
+        {% if sources.resume %}<span class="tag">{{ sources.resume.label }}</span>{% endif %}
+      </summary>
+      <pre>{{ resume }}</pre>
+    </details>
+    {% if jd %}
+    <details class="doc">
+      <summary>Job description text
+        {% if sources.jd %}<span class="tag">{{ sources.jd.label }}</span>{% endif %}
+      </summary>
+      <pre>{{ jd }}</pre>
+    </details>
+    {% endif %}
+  </div>
+
+  <div class="btn-row" style="margin:18px 0 40px">
+    <a class="btn btn--primary" href="/">Run another analysis</a>
+    <button class="btn" type="button" onclick="window.print()">Print report</button>
+  </div>
+</main>
+{% endblock %}
