@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install Tesseract (OCR path)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest --cov --cov-report=term-missing
+
+      - name: Smoke-test the CLI
+        run: python app.py --use-samples --json > /dev/null
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t resume-ats-analyzer .
+      - name: Boot it and hit the health endpoint
+        run: |
+          docker run -d --name ats -p 8000:8000 resume-ats-analyzer
+          for i in $(seq 1 20); do
+            if curl -fs http://localhost:8000/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs ats
+          exit 1
